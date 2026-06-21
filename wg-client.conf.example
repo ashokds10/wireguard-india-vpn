@@ -1,0 +1,24 @@
+# wg-client.conf.example
+# -------------------------------------------------------------
+# Sanitised template. Replace the ALL-CAPS placeholders, save as
+# india.conf, and import into the macOS WireGuard app.
+# Do NOT commit your real, filled-in version — it contains a private key.
+# -------------------------------------------------------------
+
+[Interface]
+# This device's PRIVATE key (keep secret)
+PrivateKey = CLIENT_PRIVATE_KEY
+# This device's address on the VPN subnet
+Address    = 10.66.66.2/32
+# Use a public DNS resolver so lookups don't leak to your local ISP
+DNS        = 1.1.1.1
+
+[Peer]
+# The SERVER's PUBLIC key
+PublicKey  = SERVER_PUBLIC_KEY
+# Your server's public IP and WireGuard port
+Endpoint   = SERVER_PUBLIC_IP:51820
+# Route ALL traffic through the tunnel (full-tunnel mode)
+AllowedIPs = 0.0.0.0/0, ::/0
+# Keep the connection alive through NAT/firewalls
+PersistentKeepalive = 25
